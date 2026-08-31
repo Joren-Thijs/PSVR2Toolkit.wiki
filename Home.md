@@ -1,1 +1,1 @@
-Welcome to the PSVR2Toolkit wiki!
+Welcome to the PlayStation VR2 Toolkit wiki!
