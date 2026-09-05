@@ -29,6 +29,7 @@ You will need the following prerequisites installed:
 - [PlayStation VR2 App](https://store.steampowered.com/app/2580190/PlayStationVR2_App/)
 - [jq](https://github.com/jqlang/jq)
 - [xr-hardware](https://gitlab.freedesktop.org/monado/utilities/xr-hardware)
+    - NOTE: See installation instructions below
 - [PSVR2Updater](https://github.com/RealSupremium/PSVR2Updater)
 - [SteamVRLinuxFixes](https://github.com/BnuuySolutions/SteamVRLinuxFixes)
 
@@ -87,3 +88,46 @@ Your `steamvr` section should look like this:
 ```
 
 **_Do not forget to put commas after each line except for the last one, or else the config will be wiped due to syntax errors._**
+
+## Troubleshooting
+
+This section covers some common issues we see with linux installs.
+
+### Installation
+- Make sure SteamVR, PSVR2 App and Proton Experimental are installed on the main OS Drive. This is where Ignition and PSVR2 Toolkit expect them.
+    - To make sure proton is detected by ignition you can also run `./proton` in `~/.steam/steam/steamapps/common/PlayStation VR2 App/SteamVR_Plug-In/bin/linux64/` and see what the script outputs.
+- Try using a beta verions of SteamVR.
+- Make sure to setup your playspace using [PSVR2Toolkit.UnitySetup](https://github.com/BnuuySolutions/PSVR2Toolkit.UnitySetup) before playing games.
+
+### Controllers not showing up inside SteamVR
+Try disabling SteamInput for SteamVR.
+
+### Left controller not working
+- Make sure you followed the steps described above to install `xr-hardware` correctly.
+
+### SteamVR Error 497 (Failed to Connect to Window Manager)
+This is typically caused by bugged Mesa driver builds (specifically Mesa 25.3.0–25.3.1). Check your installed Mesa version with:
+```bash
+glxinfo | grep Mesa
+```
+
+### Bad tracking
+An older linux BlueZ Bluetooth driver will not provide good tracking. To see what version you are running, use the `bluetoothctl --version` command.
+If you are running versions older than 5.87 you may want to update.
+
+Due to a limitation in the linux BlueZ bluetooth driver the polling rate for the controllers cannot be high enough to have the same tracking quality as on windows.
+There is a [community patch](https://github.com/RealSupremium/bluez/commit/fadd6455d4e9716b6c724681e18cfb3d7a1704e4) available. 
+Unfortunately you will need to build it from source or wait for it to be upstreamed.
+
+After updating bluetooth drivers you will need to re-pair your controllers.
+
+### Other issues
+
+If none of these issues above helped or match your problem, please join [our Discord](https://discord.gg/jym8CgJPF3) and ask in our support channels.
+When asking for help try to provide some information about your setup like
+- Linux Distro and version (eg `Linux Mint 22.3`, `Bazzite 44` or `CachyOS`)
+- Mesa driver version: `glxinfo | grep Mesa`
+- Bleutooth driver version: `bluetoothctl --version`
+- Do you have `Proton Experimental` installed on your main OS drive?
+- Any error logs in `~/.steam/steam/logs`, specifically `vrcompositor.txt` and `vrserver.txt`
+- Screenshots
